@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#6f1014" />
+  <meta name="description" content="Website giới thiệu lịch sử hình thành, truyền thống 16 chữ vàng, chiến công tiêu biểu và phần thưởng cao quý của Sư đoàn 968, Quân khu 4." />
+  <title>Sư đoàn 968 | Lịch sử, truyền thống và chiến công</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2248%22 fill=%22%237a1114%22/><path d=%22M50 15l8 24h25L63 54l8 24-21-14-21 14 8-24-20-15h25z%22 fill=%22%23ffd65a%22/></svg>" />
+  <style>
+    :root{
+      --red-950:#350608;
+      --red-900:#56090d;
+      --red-800:#751116;
+      --red-700:#941e22;
+      --gold-500:#e6ab2f;
+      --gold-300:#ffd773;
+      --green-900:#0d3325;
+      --green-700:#1e6044;
+      --ink:#19211a;
+      --muted:#626c63;
+      --cream:#f6f0e4;
+      --paper:#fffdf7;
+      --line:#e4d7c1;
+      --shadow:0 24px 72px rgba(68,29,18,.15);
+      --radius:26px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      color:var(--ink);
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background:
+        radial-gradient(circle at 8% 4%,rgba(230,171,47,.19),transparent 28%),
+        radial-gradient(circle at 94% 13%,rgba(117,17,22,.13),transparent 28%),
+        var(--cream);
+      line-height:1.65;
+    }
+    body.no-scroll{overflow:hidden}
+    img{max-width:100%;display:block}
+    a{color:inherit}
+    button{font:inherit}
+
+    .progress{position:fixed;top:0;left:0;width:0;height:4px;background:linear-gradient(90deg,var(--gold-500),#fff1a8,var(--red-700));z-index:1000}
+
+    .nav{
+      position:sticky;top:0;z-index:100;
+      background:rgba(49,5,8,.93);
+      backdrop-filter:blur(16px);
+      border-bottom:1px solid rgba(255,255,255,.12);
+    }
+    .nav-inner{
+      width:min(1220px,calc(100% - 28px));min-height:70px;margin:auto;
+      display:flex;align-items:center;justify-content:space-between;gap:18px;
+    }
+    .brand{display:flex;align-items:center;gap:11px;color:#fff;text-decoration:none;font-weight:950}
+    .brand-mark{
+      width:46px;height:46px;border-radius:50%;display:grid;place-items:center;position:relative;
+      color:var(--red-900);background:radial-gradient(circle at 35% 30%,#fff9c4 0 9%,var(--gold-500) 10% 42%,#a56d0e 43% 100%);
+      box-shadow:0 8px 24px rgba(0,0,0,.28);font-size:1.15rem;
+    }
+    .brand-mark::after{content:"968";position:absolute;font-weight:1000;font-size:.62rem;bottom:5px;color:#5b170d}
+    .brand small{display:block;color:#e7d8c3;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;font-weight:800}
+    .menu{display:flex;align-items:center;gap:4px}
+    .menu a,.nav-btn{border:0;background:transparent;color:#f8e8d1;text-decoration:none;padding:9px 10px;border-radius:12px;font-weight:850;font-size:.84rem;cursor:pointer}
+    .menu a:hover,.nav-btn:hover{background:rgba(255,255,255,.1);color:#fff}
+    .menu-toggle{display:none;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;border-radius:12px;padding:9px 12px;font-weight:900}
+
+    .hero{
+      min-height:720px;position:relative;overflow:hidden;display:grid;align-items:end;background:#2a0709;
+    }
+    .hero::before{
+      content:"";position:absolute;inset:0;
+      background:
+        linear-gradient(90deg,rgba(29,3,5,.97) 0%,rgba(50,5,8,.87) 42%,rgba(50,5,8,.25) 75%,rgba(50,5,8,.55) 100%),
+        linear-gradient(0deg,rgba(36,4,6,.98),transparent 46%),
+        url('./huan-chuong-hang-nhi.webp') center/cover no-repeat;
+      transform:scale(1.015);
+    }
+    .hero::after{
+      content:"";position:absolute;inset:0;opacity:.17;pointer-events:none;
+      background-image:linear-gradient(rgba(255,255,255,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.22) 1px,transparent 1px);
+      background-size:40px 40px;mask-image:linear-gradient(to bottom,black,transparent 78%);
+    }
+    .hero-inner{
+      width:min(1220px,calc(100% - 28px));margin:0 auto;position:relative;z-index:2;
+      display:grid;grid-template-columns:1.12fr .88fr;gap:44px;align-items:end;padding:120px 0 70px;
+    }
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--gold-300);font-size:.78rem;font-weight:950;letter-spacing:.12em;text-transform:uppercase}
+    .eyebrow::before{content:"";width:40px;height:2px;background:var(--gold-500)}
+    h1{margin:17px 0 18px;color:#fff;font-size:clamp(3.2rem,9vw,8rem);line-height:.86;letter-spacing:-.068em;max-width:880px}
+    h1 span{display:block;color:var(--gold-300);font-size:.29em;line-height:1.28;letter-spacing:.012em;margin-top:20px;max-width:900px}
+    .hero-copy{max-width:760px;color:#f4e6d2;font-size:clamp(1rem,2vw,1.22rem)}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
+    .btn{border:0;border-radius:15px;padding:13px 18px;font-weight:950;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:.2s ease}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{color:#4b1a06;background:linear-gradient(135deg,var(--gold-300),var(--gold-500));box-shadow:0 15px 36px rgba(230,171,47,.24)}
+    .btn-ghost{color:#fff;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2)}
+    .hero-statbox{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .hero-stat{padding:20px;border-radius:20px;color:#fff;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(12px)}
+    .hero-stat strong{display:block;color:var(--gold-300);font-size:clamp(1.65rem,4vw,2.5rem);line-height:1}
+    .hero-stat span{display:block;margin-top:8px;color:#eadccc;font-size:.87rem}
+
+    main{width:min(1220px,calc(100% - 28px));margin:0 auto;padding:48px 0 84px}
+    section{scroll-margin-top:86px}
+    .section{margin-top:66px}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:25px}
+    .section-kicker{color:var(--red-700);font-weight:1000;letter-spacing:.12em;text-transform:uppercase;font-size:.75rem}
+    h2{margin:5px 0 0;font-size:clamp(2rem,4.7vw,4rem);line-height:1;letter-spacing:-.052em;color:#3a1110}
+    .section-head p{max-width:520px;margin:0;color:var(--muted)}
+
+    .intro-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:22px}
+    .card{background:rgba(255,253,247,.94);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .intro-copy{padding:30px}
+    .intro-copy h3{margin:0 0 13px;font-size:clamp(1.45rem,3vw,2.2rem);line-height:1.15;color:var(--red-900)}
+    .intro-copy p{margin:0 0 14px;color:#4d584f}
+    .quote{margin-top:21px;padding:20px;border-radius:19px;background:linear-gradient(135deg,#6a0d12,#951d22);color:#fff;border-left:5px solid var(--gold-300)}
+    .quote strong{display:block;color:var(--gold-300);font-size:1.16rem;margin-bottom:6px}
+    .intro-media{position:relative;overflow:hidden;min-height:430px}
+    .intro-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .intro-media::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(45,4,6,.88),transparent 58%)}
+    .media-caption{position:absolute;z-index:2;left:22px;right:22px;bottom:20px;color:#fff}
+    .media-caption strong{display:block;font-size:1.2rem}
+    .media-caption span{font-size:.82rem;color:#eadccc}
+
+    .timeline{position:relative;margin-top:26px}
+    .timeline::before{content:"";position:absolute;left:22px;top:0;bottom:0;width:2px;background:linear-gradient(var(--red-700),var(--gold-500),var(--green-700))}
+    .timeline-item{position:relative;padding-left:68px;margin-bottom:22px}
+    .timeline-dot{position:absolute;left:9px;top:4px;width:28px;height:28px;border-radius:50%;background:var(--paper);border:7px solid var(--red-700);box-shadow:0 0 0 5px var(--cream)}
+    .timeline-card{background:var(--paper);border:1px solid var(--line);border-radius:21px;padding:21px 23px;box-shadow:0 10px 28px rgba(64,32,21,.07)}
+    .timeline-year{color:var(--red-700);font-size:1.24rem;font-weight:1000}
+    .timeline-card h3{margin:4px 0 7px;color:#421311;font-size:1.18rem}
+    .timeline-card p{margin:0;color:var(--muted)}
+
+    .campaign-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+    .campaign{background:linear-gradient(180deg,#fffdf7,#fff7e8);border:1px solid var(--line);border-radius:22px;padding:22px;position:relative;overflow:hidden;min-height:245px;transition:.2s ease}
+    .campaign:hover{transform:translateY(-5px);box-shadow:0 18px 36px rgba(73,37,22,.12)}
+    .campaign::after{content:attr(data-year);position:absolute;right:-6px;bottom:-35px;font-size:6rem;font-weight:1000;color:rgba(117,17,22,.065)}
+    .campaign .tag{display:inline-flex;padding:5px 9px;border-radius:999px;color:#fff;background:var(--green-700);font-size:.72rem;font-weight:900}
+    .campaign h3{margin:13px 0 9px;color:var(--red-900);font-size:1.2rem}
+    .campaign p{margin:0;color:var(--muted);font-size:.91rem}
+
+    .numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:18px}
+    .number-card{padding:21px;border-radius:22px;color:#fff;background:linear-gradient(160deg,var(--green-900),var(--green-700));min-height:165px;position:relative;overflow:hidden}
+    .number-card:nth-child(even){background:linear-gradient(160deg,var(--red-900),var(--red-700))}
+    .number-card::after{content:"★";position:absolute;right:-9px;bottom:-34px;font-size:7rem;color:rgba(255,255,255,.07)}
+    .number-card strong{display:block;color:var(--gold-300);font-size:2.35rem;line-height:1}
+    .number-card span{display:block;margin-top:9px;font-weight:900}
+    .number-card small{display:block;margin-top:7px;color:#dbe7df;font-size:.79rem}
+    .source-note{font-size:.78rem;color:#788078;margin:10px 0 0}
+
+    .tradition-banner{position:relative;overflow:hidden;border-radius:30px;padding:38px;background:linear-gradient(135deg,#4a070a,#8b191e);color:#fff;box-shadow:var(--shadow)}
+    .tradition-banner::before{content:"968";position:absolute;right:-16px;bottom:-92px;font-size:15rem;font-weight:1000;color:rgba(255,255,255,.045);line-height:1}
+    .tradition-banner .label{color:var(--gold-300);font-weight:950;letter-spacing:.1em;text-transform:uppercase;font-size:.75rem}
+    .tradition-banner blockquote{margin:12px 0 0;max-width:1000px;font-size:clamp(1.7rem,4.4vw,3.8rem);font-weight:1000;line-height:1.08;letter-spacing:-.04em;color:#fff}
+    .tradition-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:15px}
+    .tradition-item{padding:21px;border-radius:21px;background:var(--paper);border:1px solid var(--line)}
+    .tradition-item b{display:block;color:var(--red-800);font-size:1.04rem;margin-bottom:7px}
+    .tradition-item span{color:var(--muted);font-size:.9rem}
+
+    .award-layout{display:grid;grid-template-columns:.92fr 1.08fr;gap:20px}
+    .award-photo{position:relative;overflow:hidden;min-height:500px}
+    .award-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .award-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(43,3,5,.9),transparent 62%)}
+    .award-photo .media-caption{bottom:22px}
+    .award-list{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+    .award{background:var(--paper);border:1px solid var(--line);border-radius:21px;padding:20px;min-height:180px;position:relative;overflow:hidden}
+    .award::after{content:"★";position:absolute;right:-7px;bottom:-29px;font-size:6.3rem;color:rgba(230,171,47,.14)}
+    .award .year{color:var(--red-700);font-size:1.65rem;font-weight:1000;line-height:1}
+    .award h3{margin:10px 0 6px;color:#3e1412;font-size:1.05rem}
+    .award p{margin:0;color:var(--muted);font-size:.86rem}
+
+    .photo-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:17px}
+    .photo-main,.photo-small{position:relative;overflow:hidden;border-radius:26px;background:#290608;box-shadow:var(--shadow)}
+    .photo-main{min-height:500px}
+    .photo-side{display:grid;grid-template-rows:1fr 1fr;gap:17px}
+    .photo-small{min-height:240px}
+    .photo-main img,.photo-small img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .photo-main::after,.photo-small::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(41,4,6,.9),transparent 66%)}
+    .photo-caption{position:absolute;z-index:2;left:22px;right:22px;bottom:19px;color:#fff}
+    .photo-caption h3{margin:0 0 5px;font-size:1.3rem}
+    .photo-caption p{margin:0;color:#eadfd0;font-size:.86rem}
+    .photo-credit{display:block;margin-top:6px;color:#d6c5b4;font-size:.72rem}
+
+    .today-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .today-card{padding:23px;border-radius:22px;background:var(--paper);border:1px solid var(--line)}
+    .today-icon{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:#f7e8ba;color:var(--red-800);font-size:1.3rem;font-weight:1000}
+    .today-card h3{margin:14px 0 7px;color:#3f1412}
+    .today-card p{margin:0;color:var(--muted);font-size:.91rem}
+
+    .quiz-wrap{display:grid;grid-template-columns:.72fr 1.28fr;gap:20px}
+    .quiz-intro{padding:29px;background:linear-gradient(155deg,var(--green-900),#174c36);color:#fff}
+    .quiz-intro h3{margin:0 0 10px;font-size:2rem;color:var(--gold-300)}
+    .quiz-intro p{color:#dce9e0}
+    .score-box{margin-top:20px;padding:16px;border-radius:17px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14)}
+    .score-box strong{font-size:2.3rem;color:var(--gold-300)}
+    .quiz-card{padding:28px}
+    .question{padding:18px 0;border-bottom:1px solid var(--line)}
+    .question:first-child{padding-top:0}
+    .question:last-child{border-bottom:0;padding-bottom:0}
+    .question h4{margin:0 0 12px;color:#3d1412;font-size:1.03rem}
+    .options{display:grid;gap:8px}
+    .option{display:flex;align-items:flex-start;gap:9px;border:1px solid #e7dcc9;border-radius:14px;padding:11px 12px;background:#fff;cursor:pointer;transition:.15s ease}
+    .option:hover{border-color:#c89a36;background:#fffaf0}
+    .option input{margin-top:4px;accent-color:var(--red-700)}
+    .quiz-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+    .quiz-result{margin-top:16px;min-height:24px;font-weight:900;color:var(--red-800)}
+
+    .sources{padding:27px}
+    .sources h3{margin:0 0 12px;color:var(--red-900)}
+    .sources ul{margin:0;padding-left:20px}
+    .sources li{margin:9px 0;color:#4f5a51}
+    .sources a{color:var(--red-700);font-weight:850;word-break:break-word}
+    .disclaimer{margin-top:18px;padding:16px;border-radius:16px;background:#fff6d7;border:1px solid #edd081;color:#6a4a09;font-size:.86rem}
+
+    footer{padding:28px 14px;background:#300507;color:#d9c8b5;text-align:center;font-size:.84rem}
+    footer strong{color:var(--gold-300)}
+
+    .back-top{position:fixed;right:18px;bottom:18px;width:46px;height:46px;border:0;border-radius:15px;background:var(--red-800);color:#fff;box-shadow:0 12px 28px rgba(55,4,7,.28);font-weight:1000;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(12px);transition:.2s ease;z-index:40}
+    .back-top.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+
+    .reveal{opacity:0;transform:translateY(20px);transition:.65s ease}
+    .reveal.visible{opacity:1;transform:none}
+
+    @media (max-width:1000px){
+      .hero-inner,.intro-grid,.award-layout,.quiz-wrap{grid-template-columns:1fr}
+      .hero-statbox{max-width:620px}
+      .campaign-grid{grid-template-columns:1fr 1fr}
+      .numbers{grid-template-columns:1fr 1fr}
+      .tradition-grid{grid-template-columns:1fr 1fr}
+      .today-grid{grid-template-columns:1fr 1fr}
+      .photo-grid{grid-template-columns:1fr}
+      .photo-side{grid-template-columns:1fr 1fr;grid-template-rows:none}
+    }
+
+    @media (max-width:760px){
+      .menu-toggle{display:block}
+      .menu{position:fixed;inset:70px 12px auto 12px;display:none;flex-direction:column;align-items:stretch;padding:12px;border-radius:18px;background:rgba(55,5,8,.98);box-shadow:0 20px 55px rgba(0,0,0,.35)}
+      .menu.open{display:flex}
+      .menu a,.nav-btn{text-align:left;padding:12px 14px}
+      .hero{min-height:780px}
+      .hero-inner{padding-top:110px}
+      h1{font-size:clamp(3.35rem,17vw,5.7rem)}
+      .section-head{display:block}
+      .section-head p{margin-top:12px}
+      .campaign-grid,.award-list,.today-grid{grid-template-columns:1fr}
+      .photo-side{grid-template-columns:1fr}
+      .photo-main{min-height:430px}
+      .photo-small{min-height:280px}
+    }
+
+    @media (max-width:520px){
+      .nav-inner,main,.hero-inner{width:min(100% - 18px,1220px)}
+      .brand small{display:none}
+      .hero-statbox,.numbers,.tradition-grid{grid-template-columns:1fr}
+      .hero-stat{padding:17px}
+      .intro-copy,.quiz-card,.quiz-intro,.sources{padding:21px}
+      .intro-media,.award-photo{min-height:370px}
+      .timeline::before{left:14px}
+      .timeline-item{padding-left:48px}
+      .timeline-dot{left:1px}
+      .tradition-banner{padding:27px 21px}
+      .campaign-grid{grid-template-columns:1fr}
+    }
+
+    @media print{
+      .nav,.hero-actions,.back-top,.progress,.quiz-actions{display:none!important}
+      .hero{min-height:auto}
+      .hero::before{background:#5a0b0f}
+      .hero-inner{padding:45px 0}
+      .reveal{opacity:1;transform:none}
+      body{background:#fff}
+      .card,.timeline-card,.campaign,.award,.today-card,.tradition-item{box-shadow:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+
+  <nav class="nav" aria-label="Điều hướng chính">
+    <div class="nav-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark">★</span>
+        <span>Sư đoàn 968<small>Quân khu 4 · Đơn vị Anh hùng</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false">☰ Mục lục</button>
+      <div class="menu" id="menu">
+        <a href="#gioi-thieu">Khái quát</a>
+        <a href="#lich-su">Lịch sử</a>
+        <a href="#chien-cong">Chiến công</a>
+        <a href="#truyen-thong">Truyền thống</a>
+        <a href="#phan-thuong">Phần thưởng</a>
+        <a href="#thu-vien">Hình ảnh</a>
+        <a href="#trac-nghiem">Trắc nghiệm</a>
+        <button class="nav-btn" onclick="window.print()">In trang</button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow">Ngày truyền thống 28 tháng 6</div>
+        <h1>SƯ ĐOÀN 968<span>Kiên trì, bền bỉ · Dũng cảm, ngoan cường<br>Bạn tin, dân mến · Đã đánh là thắng</span></h1>
+        <p class="hero-copy">Sư đoàn 968, Quân khu 4 được thành lập ngày 28/6/1968 tại mặt trận Nam Lào, trưởng thành từ thực tiễn chiến đấu gian khổ và tình đoàn kết đặc biệt Việt Nam – Lào. Trải qua quá trình xây dựng, chiến đấu và trưởng thành, các thế hệ cán bộ, chiến sĩ Sư đoàn đã lập nhiều chiến công xuất sắc, góp phần vào sự nghiệp giải phóng dân tộc, thống nhất đất nước và bảo vệ Tổ quốc; đồng thời bồi đắp nên truyền thống vẻ vang: <strong>“Kiên trì, bền bỉ – Dũng cảm, ngoan cường – Bạn tin, dân mến – Đã đánh là thắng”.</strong></p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#lich-su">Khám phá lịch sử</a>
+          <a class="btn btn-ghost" href="#truyen-thong">16 chữ vàng</a>
+        </div>
+      </div>
+      <div class="hero-statbox">
+        <div class="hero-stat"><strong>28/6/1968</strong><span>Ngày thành lập và ngày truyền thống của Sư đoàn</span></div>
+        <div class="hero-stat"><strong>17 năm</strong><span>Hai lần thực hiện nhiệm vụ quốc tế tại Lào</span></div>
+        <div class="hero-stat"><strong>1976</strong><span>Được tuyên dương Anh hùng Lực lượng vũ trang nhân dân</span></div>
+        <div class="hero-stat"><strong>Từ 1968</strong><span>Hành trình xây dựng, chiến đấu và trưởng thành</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section reveal" id="gioi-thieu">
+      <div class="section-head">
+        <div><div class="section-kicker">Khái quát</div><h2>Từ chiến trường Nam Lào đến truyền thống đơn vị Anh hùng</h2></div>
+        <p>Lịch sử Sư đoàn 968 được hun đúc trong chiến đấu, nghĩa vụ quốc tế và tình đoàn kết đặc biệt Việt Nam – Lào.</p>
+      </div>
+      <div class="intro-grid">
+        <article class="card intro-copy">
+          <h3>Bản lĩnh được tôi luyện qua chiến đấu và cống hiến</h3>
+          <p>Sư đoàn 968, Quân khu 4 được thành lập ngày 28/6/1968 tại mặt trận Nam Lào, trên cơ sở các đơn vị chuyên gia quân sự và quân tình nguyện Việt Nam hoạt động tại Trung – Hạ Lào. Ngay từ những ngày đầu, Sư đoàn đã đảm nhiệm nhiệm vụ chiến đấu, giúp bạn xây dựng lực lượng, bảo vệ vùng giải phóng và giữ vững tuyến vận tải chiến lược Trường Sơn.</p>
+          <p>Từ chiến trường Nam Lào đến Chiến dịch Đường 9 – Nam Lào, Chiến dịch Tây Nguyên, cuộc tiến công giải phóng duyên hải miền Trung và Chiến dịch Hồ Chí Minh, cán bộ, chiến sĩ Sư đoàn đã vượt qua nhiều thử thách khốc liệt, lập nên những chiến công tiêu biểu, góp phần vào thắng lợi của sự nghiệp giải phóng dân tộc và thống nhất đất nước.</p>
+          <p>Trong thời kỳ xây dựng và bảo vệ Tổ quốc, các thế hệ cán bộ, chiến sĩ Sư đoàn tiếp tục giữ vững phẩm chất Bộ đội Cụ Hồ, nâng cao chất lượng huấn luyện, sẵn sàng chiến đấu, xây dựng chính quy, giúp nhân dân phòng, chống thiên tai và thực hiện tốt nhiệm vụ được giao.</p>
+          <div class="quote">
+            <strong>Truyền thống 16 chữ vàng</strong>
+            “Kiên trì, bền bỉ – Dũng cảm, ngoan cường – Bạn tin, dân mến – Đã đánh là thắng.”
+          </div>
+        </article>
+        <figure class="card intro-media">
+          <img src="./tuong-niem.webp" alt="Dâng hương tưởng niệm các anh hùng liệt sĩ Sư đoàn 968" loading="lazy" />
+          <figcaption class="media-caption"><strong>Tri ân các thế hệ đã hy sinh</strong><span>Nguồn ảnh: Báo Quân khu 4</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section reveal" id="lich-su">
+      <div class="section-head">
+        <div><div class="section-kicker">Dòng thời gian</div><h2>Những mốc lịch sử tiêu biểu</h2></div>
+        <p>Các mốc được trình bày theo tiến trình phát triển của đơn vị, tránh phụ thuộc vào số năm kỷ niệm để website có thể sử dụng lâu dài.</p>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item"><span class="timeline-dot"></span><article class="timeline-card"><div class="timeline-year">28/6/1968</div><h3>Thành lập tại mặt trận Nam Lào</h3><p>Được tổ chức trên cơ sở Đoàn chuyên gia quân sự 763, 565 và các đơn vị quân tình nguyện Việt Nam hoạt động tại Nam Lào.</p></article></div>
+        <div class="timeline-item"><span class="timeline-dot"></span><article class="timeline-card"><div class="timeline-year">1968–1974</div><h3>Chiến đấu tại Trung – Hạ Lào</h3><p>Phối hợp với lực lượng vũ trang và nhân dân Lào giải phóng, bảo vệ, mở rộng vùng căn cứ; bảo vệ tuyến chi viện chiến lược Trường Sơn.</p></article></div>
+        <div class="timeline-item"><span class="timeline-dot"></span><article class="timeline-card"><div class="timeline-year">1971</div><h3>Chiến dịch Đường 9 – Nam Lào</h3><p>Chiến đấu liên tục 128 ngày đêm, lập nhiều chiến công, góp phần đánh bại cuộc hành quân của đối phương và bảo vệ vùng giải phóng của bạn Lào.</p></article></div>
+        <div class="timeline-item"><span class="timeline-dot"></span><article class="timeline-card"><div class="timeline-year">1975</div><h3>Chiến dịch Tây Nguyên và Chiến dịch Hồ Chí Minh</h3><p>Đảm nhiệm nghi binh chiến lược ở Bắc Tây Nguyên; cơ động xuống duyên hải miền Trung. Trung đoàn 9 tiến công căn cứ Đồng Dù, góp phần mở cửa ngõ phía Bắc Sài Gòn.</p></article></div>
+        <div class="timeline-item"><span class="timeline-dot"></span><article class="timeline-card"><div class="timeline-year">1977–1987</div><h3>Làm nhiệm vụ quốc tế lần thứ hai</h3><p>Vừa chiến đấu, vừa giúp bạn Lào củng cố chính quyền, xây dựng lực lượng và giữ vững địa bàn Trung – Hạ Lào.</p></article></div>
+        <div class="timeline-item"><span class="timeline-dot"></span><article class="timeline-card"><div class="timeline-year">01/12/1987</div><h3>Trở về Tổ quốc</h3><p>Chuyển trọng tâm sang huấn luyện, sẵn sàng chiến đấu, xây dựng chính quy, quản lý lực lượng dự bị động viên và thực hiện nhiệm vụ phòng, chống thiên tai, cứu hộ cứu nạn.</p></article></div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="chien-cong">
+      <div class="section-head">
+        <div><div class="section-kicker">Chiến công</div><h2>Dấu ấn trên các chiến trường</h2></div>
+        <p>Từ chiến trường Lào đến Tây Nguyên, duyên hải miền Trung và cửa ngõ Sài Gòn, mỗi bước chân của Sư đoàn đều gắn với nhiệm vụ khó khăn, quyết liệt.</p>
+      </div>
+      <div class="campaign-grid">
+        <article class="campaign" data-year="1969"><span class="tag">Trung – Hạ Lào</span><h3>Mở rộng vùng giải phóng</h3><p>Phối hợp cùng lực lượng bạn giải phóng Tha Teng, Attapeu, Salavan, Paksong, cao nguyên Bolaven và nhiều địa bàn chiến lược khác.</p></article>
+        <article class="campaign" data-year="1971"><span class="tag">Chiến dịch lớn</span><h3>Đường 9 – Nam Lào</h3><p>Chiến đấu 128 ngày đêm, đánh hàng trăm trận lớn nhỏ, góp phần bảo vệ hành lang chiến lược và vùng giải phóng của bạn Lào.</p></article>
+        <article class="campaign" data-year="1975"><span class="tag">Nghi binh chiến lược</span><h3>Chiến dịch Tây Nguyên</h3><p>Thu hút, kìm chân lực lượng đối phương ở Bắc Tây Nguyên, tạo điều kiện cho hướng chủ yếu tiến công giải phóng Buôn Ma Thuột.</p></article>
+        <article class="campaign" data-year="1975"><span class="tag">Thần tốc</span><h3>Duyên hải miền Trung</h3><p>Tham gia tiến công sân bay Phù Cát, truy kích đối phương và góp phần giải phóng Tuy Hòa, Nha Trang, Cam Ranh.</p></article>
+        <article class="campaign" data-year="1975"><span class="tag">Cửa ngõ Sài Gòn</span><h3>Căn cứ Đồng Dù</h3><p>Trung đoàn 9 làm chủ căn cứ Đồng Dù ngày 29/4/1975, góp phần quan trọng vào thắng lợi của Chiến dịch Hồ Chí Minh.</p></article>
+        <article class="campaign" data-year="1977"><span class="tag">Nghĩa vụ quốc tế</span><h3>Giúp bạn Lào lần thứ hai</h3><p>Chiến đấu, xây dựng lực lượng, củng cố chính quyền và để lại tình cảm sâu sắc trong lòng nhân dân các dân tộc Lào.</p></article>
+      </div>
+      <div class="numbers">
+        <article class="number-card"><strong>488</strong><span>trận lớn, nhỏ</span><small>Trong Chiến dịch Đường 9 – Nam Lào năm 1971.</small></article>
+        <article class="number-card"><strong>5.533</strong><span>đối phương bị loại khỏi vòng chiến đấu</span><small>Số liệu tổng kết được Báo Quân khu 4 công bố.</small></article>
+        <article class="number-card"><strong>57</strong><span>máy bay bị bắn cháy</span><small>Cùng 5 trận địa pháo bị tiêu diệt trong chiến dịch.</small></article>
+        <article class="number-card"><strong>925</strong><span>khẩu súng thu được</span><small>Cùng nhiều phương tiện chiến tranh khác.</small></article>
+      </div>
+      <p class="source-note">Các số liệu chiến dịch được trình bày theo tài liệu tổng kết công khai của Báo Quân khu 4.</p>
+    </section>
+
+    <section class="section reveal" id="truyen-thong">
+      <div class="section-head">
+        <div><div class="section-kicker">Giá trị cốt lõi</div><h2>Truyền thống 16 chữ vàng</h2></div>
+        <p>Đây là kết tinh của ý chí chiến đấu, kỷ luật, tình đoàn kết quốc tế và mối quan hệ gắn bó với nhân dân.</p>
+      </div>
+      <div class="tradition-banner">
+        <div class="label">Truyền thống Sư đoàn 968</div>
+        <blockquote>“Kiên trì, bền bỉ – Dũng cảm, ngoan cường – Bạn tin, dân mến – Đã đánh là thắng.”</blockquote>
+      </div>
+      <div class="tradition-grid">
+        <article class="tradition-item"><b>Kiên trì, bền bỉ</b><span>Vượt rừng núi, xa hậu phương, hoạt động dài ngày trong điều kiện khắc nghiệt nhưng không lùi bước.</span></article>
+        <article class="tradition-item"><b>Dũng cảm, ngoan cường</b><span>Giữ vững ý chí, chủ động tiến công, kiên quyết hoàn thành nhiệm vụ trong những trận chiến ác liệt.</span></article>
+        <article class="tradition-item"><b>Bạn tin, dân mến</b><span>Tôn trọng nhân dân, giữ nghiêm kỷ luật, giúp bạn xây dựng lực lượng và chính quyền cách mạng.</span></article>
+        <article class="tradition-item"><b>Đã đánh là thắng</b><span>Thể hiện quyết tâm, bản lĩnh và năng lực tổ chức thực hiện nhiệm vụ đến cùng.</span></article>
+      </div>
+    </section>
+
+    <section class="section reveal" id="phan-thuong">
+      <div class="section-head">
+        <div><div class="section-kicker">Vinh danh</div><h2>Danh hiệu và phần thưởng cao quý</h2></div>
+        <p>Những phần thưởng phản ánh sự ghi nhận của Đảng, Nhà nước, Quân đội và nước bạn Lào đối với đóng góp của nhiều thế hệ cán bộ, chiến sĩ.</p>
+      </div>
+      <div class="award-layout">
+        <figure class="card award-photo">
+          <img src="./huan-chuong-hang-ba.webp" alt="Sư đoàn 968 đón nhận Huân chương Bảo vệ Tổ quốc hạng Ba" loading="lazy" />
+          <figcaption class="media-caption"><strong>Đón nhận Huân chương Bảo vệ Tổ quốc hạng Ba</strong><span>Nguồn ảnh: Báo Quân khu 4</span></figcaption>
+        </figure>
+        <div class="award-list">
+          <article class="award"><div class="year">1976</div><h3>Anh hùng Lực lượng vũ trang nhân dân</h3><p>Sư đoàn được Đảng, Nhà nước tuyên dương danh hiệu cao quý vì thành tích đặc biệt xuất sắc trong chiến đấu.</p></article>
+          <article class="award"><div class="year">15 + 6</div><h3>Tập thể và cá nhân Anh hùng</h3><p>Sư đoàn cùng 15 tập thể và 6 cá nhân được tuyên dương danh hiệu Anh hùng Lực lượng vũ trang nhân dân.</p></article>
+          <article class="award"><div class="year">2018</div><h3>Huân chương Bảo vệ Tổ quốc hạng Ba</h3><p>Trao tặng tại lễ kỷ niệm ngày truyền thống của Sư đoàn.</p></article>
+          <article class="award"><div class="year">2023</div><h3>Huân chương Bảo vệ Tổ quốc hạng Nhì</h3><p>Ghi nhận thành tích xuất sắc trong xây dựng, huấn luyện, sẵn sàng chiến đấu và bảo vệ Tổ quốc.</p></article>
+          <article class="award"><div class="year">Việt Nam</div><h3>Nhiều huân, huy chương và cờ thi đua</h3><p>Đơn vị, tập thể và cá nhân được tặng nhiều phần thưởng của Đảng, Nhà nước, Bộ Quốc phòng, Quân khu và địa phương.</p></article>
+          <article class="award"><div class="year">Lào</div><h3>Phần thưởng của Nhà nước bạn</h3><p>Sư đoàn và các đơn vị được tặng Huân chương Ít-xa-la, Huân chương Chiến công cùng nhiều phần thưởng cao quý khác.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="thu-vien">
+      <div class="section-head">
+        <div><div class="section-kicker">Tư liệu hình ảnh</div><h2>Tiếp nối truyền thống trong thời bình</h2></div>
+        <p>Huấn luyện, sẵn sàng chiến đấu, tri ân người có công và gắn bó với nhân dân là những cách truyền thống anh hùng được viết tiếp.</p>
+      </div>
+      <div class="photo-grid">
+        <figure class="photo-main">
+          <img src="./ky-niem-55-nam.webp" alt="Lãnh đạo Quân khu chúc mừng Sư đoàn 968" loading="lazy" />
+          <figcaption class="photo-caption"><h3>Gìn giữ mạch nguồn truyền thống</h3><p>Các thế hệ cán bộ, chiến sĩ cùng ôn lại lịch sử và tiếp tục xây dựng đơn vị vững mạnh.</p><span class="photo-credit">Nguồn ảnh: Báo Quân khu 4</span></figcaption>
+        </figure>
+        <div class="photo-side">
+          <figure class="photo-small">
+            <img src="./huan-luyen.webp" alt="Sư đoàn 968 kiểm tra công tác chuẩn bị huấn luyện" loading="lazy" />
+            <figcaption class="photo-caption"><h3>Huấn luyện, sẵn sàng chiến đấu</h3><p>Chuẩn bị mô hình, học cụ và nâng cao chất lượng huấn luyện.</p><span class="photo-credit">Nguồn ảnh: Báo Quân khu 4</span></figcaption>
+          </figure>
+          <figure class="photo-small">
+            <img src="./dan-van.webp" alt="Sư đoàn 968 khám bệnh, cấp thuốc miễn phí cho nhân dân" loading="lazy" />
+            <figcaption class="photo-caption"><h3>Gắn bó với Nhân dân</h3><p>Khám bệnh, tư vấn sức khỏe và cấp thuốc miễn phí trong hoạt động dân vận.</p><span class="photo-credit">Nguồn ảnh: Báo Quân khu 4</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="nhiem-vu">
+      <div class="section-head">
+        <div><div class="section-kicker">Thời kỳ mới</div><h2>Viết tiếp truyền thống đơn vị Anh hùng</h2></div>
+        <p>Không dừng ở hào quang quá khứ, giá trị của truyền thống chỉ thực sự sống khi được chuyển hóa thành chất lượng hoàn thành nhiệm vụ hôm nay.</p>
+      </div>
+      <div class="today-grid">
+        <article class="today-card"><div class="today-icon">01</div><h3>Huấn luyện và sẵn sàng chiến đấu</h3><p>Nâng cao chất lượng huấn luyện, xây dựng chính quy, rèn luyện kỷ luật và duy trì khả năng cơ động thực hiện nhiệm vụ.</p></article>
+        <article class="today-card"><div class="today-icon">02</div><h3>Dự bị động viên</h3><p>Quản lý, phúc tra, huấn luyện lực lượng dự bị động viên, góp phần xây dựng tiềm lực quốc phòng vững chắc.</p></article>
+        <article class="today-card"><div class="today-icon">03</div><h3>Vì Nhân dân phục vụ</h3><p>Tham gia phòng, chống thiên tai, cứu hộ cứu nạn, công tác dân vận, chăm lo gia đình chính sách và giúp dân ổn định cuộc sống.</p></article>
+      </div>
+    </section>
+
+    <section class="section reveal" id="trac-nghiem">
+      <div class="section-head">
+        <div><div class="section-kicker">Tương tác</div><h2>Thử sức với lịch sử Sư đoàn 968</h2></div>
+        <p>Năm câu hỏi ngắn giúp người xem ghi nhớ các mốc lịch sử, chiến công và truyền thống tiêu biểu.</p>
+      </div>
+      <div class="quiz-wrap">
+        <aside class="card quiz-intro">
+          <h3>Trắc nghiệm nhanh</h3>
+          <p>Chọn một đáp án cho mỗi câu, sau đó bấm “Chấm điểm”. Kết quả được xử lý ngay trên trình duyệt và không được gửi đi.</p>
+          <div class="score-box">Điểm của bạn<br><strong id="scoreValue">—/5</strong></div>
+        </aside>
+        <form class="card quiz-card" id="quizForm">
+          <div class="question"><h4>1. Ngày truyền thống của Sư đoàn 968 là ngày nào?</h4><div class="options"><label class="option"><input type="radio" name="q1" value="a"> 28/6/1968</label><label class="option"><input type="radio" name="q1" value="b"> 15/10/1945</label><label class="option"><input type="radio" name="q1" value="c"> 30/4/1975</label></div></div>
+          <div class="question"><h4>2. Sư đoàn được thành lập tại chiến trường nào?</h4><div class="options"><label class="option"><input type="radio" name="q2" value="a"> Tây Bắc Việt Nam</label><label class="option"><input type="radio" name="q2" value="b"> Nam Lào</label><label class="option"><input type="radio" name="q2" value="c"> Đông Nam Bộ</label></div></div>
+          <div class="question"><h4>3. Sư đoàn tham gia nhiệm vụ nghi binh chiến lược trong chiến dịch nào năm 1975?</h4><div class="options"><label class="option"><input type="radio" name="q3" value="a"> Chiến dịch Tây Nguyên</label><label class="option"><input type="radio" name="q3" value="b"> Chiến dịch Điện Biên Phủ</label><label class="option"><input type="radio" name="q3" value="c"> Chiến dịch Việt Bắc</label></div></div>
+          <div class="question"><h4>4. Trung đoàn 9 của Sư đoàn đã tiến công căn cứ nào trong Chiến dịch Hồ Chí Minh?</h4><div class="options"><label class="option"><input type="radio" name="q4" value="a"> Khe Sanh</label><label class="option"><input type="radio" name="q4" value="b"> Đồng Dù</label><label class="option"><input type="radio" name="q4" value="c"> Tân Sơn Nhất</label></div></div>
+          <div class="question"><h4>5. Cụm từ nào thuộc truyền thống 16 chữ vàng của Sư đoàn?</h4><div class="options"><label class="option"><input type="radio" name="q5" value="a"> Bạn tin, dân mến</label><label class="option"><input type="radio" name="q5" value="b"> Tốc chiến, tốc thắng</label><label class="option"><input type="radio" name="q5" value="c"> Tiến nhanh, tiến mạnh</label></div></div>
+          <div class="quiz-actions"><button class="btn btn-primary" type="submit">Chấm điểm</button><button class="btn" type="button" id="resetQuiz" style="background:#efe5d5;color:#4f2719">Làm lại</button></div>
+          <div class="quiz-result" id="quizResult" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="section reveal" id="nguon">
+      <div class="card sources">
+        <h3>Nguồn tham khảo chính</h3>
+        <ul>
+          <li><a href="https://baoquankhu4.com.vn/chinh-tri/su-doan-968-ky-niem-55-nam-ngay-truyen-thong-va-don-nhan-huan-chuong-bao-ve-to-quoc-hang-nhi..html" target="_blank" rel="noopener">Báo Quân khu 4: Kỷ niệm 55 năm Ngày truyền thống và đón nhận Huân chương Bảo vệ Tổ quốc hạng Nhì</a></li>
+          <li><a href="https://baoquankhu4.com.vn/chao-mung-ky-niem-80-nam-ngay-truyen-thong-llvt-quan-khu-4-15-10-1945-15-10-2025-/-kien-tri-ben-bi-dung-cam-ngoan-cuong-ban-tin-dan-men-da-danh-la-thang-.html" target="_blank" rel="noopener">Báo Quân khu 4: “Kiên trì, bền bỉ – Dũng cảm, ngoan cường – Bạn tin, dân mến – Đã đánh là thắng”</a></li>
+          <li><a href="https://baoquankhu4.com.vn/quoc-phong-an-ninh/phat-huy-truyen-thong-chung-suc-dong-long-quyet-tam-hoan-tha.html" target="_blank" rel="noopener">Báo Quân khu 4: Phát huy truyền thống, chung sức, đồng lòng quyết tâm hoàn thành xuất sắc nhiệm vụ</a></li>
+          <li><a href="https://baoquankhu4.com.vn/quoc-phong-an-ninh/su-doan-968-qk4-ky-niem-50-nam-va-don-nhan-huan-chuong-bao-v.html" target="_blank" rel="noopener">Báo Quân khu 4: Kỷ niệm 50 năm Ngày truyền thống và đón nhận Huân chương Bảo vệ Tổ quốc hạng Ba</a></li>
+        </ul>
+        <div class="disclaimer"><strong>Lưu ý:</strong> Đây là website giới thiệu, giáo dục truyền thống được biên soạn từ các nguồn công khai. Trang không phải cổng thông tin chính thức của Sư đoàn 968 hoặc Quân khu 4, không đăng tải thông tin quân sự mật, vị trí đóng quân chi tiết hoặc dữ liệu tác chiến hiện hành.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer><strong>SƯ ĐOÀN 968 – QUÂN KHU 4</strong><br />Website giới thiệu lịch sử, truyền thống và chiến công · Nội dung sử dụng lâu dài, không phụ thuộc số năm kỷ niệm.</footer>
+  <button class="back-top" id="backTop" aria-label="Lên đầu trang">↑</button>
+
+  <script>
+    const progress = document.getElementById('progress');
+    const backTop = document.getElementById('backTop');
+    const menuToggle = document.getElementById('menuToggle');
+    const menu = document.getElementById('menu');
+
+    function updateScroll(){
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const value = max > 0 ? (scrollY / max) * 100 : 0;
+      progress.style.width = value + '%';
+      backTop.classList.toggle('show', scrollY > 520);
+    }
+    addEventListener('scroll', updateScroll, {passive:true});
+    updateScroll();
+
+    backTop.addEventListener('click', () => scrollTo({top:0,behavior:'smooth'}));
+
+    menuToggle.addEventListener('click', () => {
+      const open = menu.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+    });
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      menu.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded','false');
+    }));
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => { if(entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, {threshold:.1});
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    const answers = {q1:'a',q2:'b',q3:'a',q4:'b',q5:'a'};
+    const quizForm = document.getElementById('quizForm');
+    const quizResult = document.getElementById('quizResult');
+    const scoreValue = document.getElementById('scoreValue');
+    const resetQuiz = document.getElementById('resetQuiz');
+
+    quizForm.addEventListener('submit', e => {
+      e.preventDefault();
+      let score = 0;
+      let answered = 0;
+      Object.entries(answers).forEach(([name, correct]) => {
+        const selected = quizForm.querySelector(`input[name="${name}"]:checked`);
+        if(selected){ answered++; if(selected.value === correct) score++; }
+      });
+      if(answered < 5){
+        quizResult.textContent = `Bạn mới trả lời ${answered}/5 câu. Hãy hoàn thành tất cả câu hỏi.`;
+        return;
+      }
+      scoreValue.textContent = `${score}/5`;
+      quizResult.textContent = score === 5 ? 'Xuất sắc! Bạn đã nắm rất chắc lịch sử Sư đoàn 968.' : score >= 3 ? 'Khá tốt! Hãy xem lại dòng thời gian để ghi nhớ sâu hơn.' : 'Hãy đọc lại phần lịch sử và thử thêm một lần nữa.';
+    });
+
+    resetQuiz.addEventListener('click', () => {
+      quizForm.reset();
+      scoreValue.textContent = '—/5';
+      quizResult.textContent = '';
+    });
+  </script>
+</body>
+</html>
